@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "oqp15-two-qutrit-appt-cone"
+  description: >-
+    Machine-checked Lean 4 resolution of the singular boundary of Open Quantum Problem 15 for two qutrits (C^3 x C^3), sharp 17/121 purity ceiling with unique peak on Hildebrand's APPT spectral cone, continuous non-projector extreme rays, and CCNR/witness purity bounds.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ['quant-ph', 'math.OC', 'math.FA']
+  msc2020: ['81P40', '15A42', '52A20']
+
+sources:
+  - title: "Positive partial transpose from spectra"
+    authors:
+      - "Roland Hildebrand"
+    id: "https://doi.org/10.1103/PhysRevA.76.052325"
+    type: "paper"
+    location: "Physical Review A 76, 052325 (2007), Section IV (3x3 APPT cone)"
+    relationship: "extends"
+    note: >-
+      Establishes the sharp 17/121 purity upper bound and unique extremal peak (3/11, 1/11, ..., 1/11)
+      on Hildebrand's two-qutrit APPT spectral cone, proves that every singular two-qutrit APPT
+      state collapses to (1/8, ..., 1/8, 0) and is therefore Absolutely Separable, constructs a
+      continuous family of non-projector extreme rays, and derives CCNR 9/11 and witness >17/32 bounds.
+  - title: "Open Quantum Problem 15: Separability from spectrum"
+    authors:
+      - "Ole Krueger"
+      - "Reinhard F. Werner"
+    id: "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum"
+    type: "other"
+    location: "IQOQI Vienna Open Quantum Problems List, Problem 15"
+    relationship: "extends"
+  - title: "Largest separable balls around the maximally mixed bipartite quantum state"
+    authors:
+      - "Leonid Gurvits"
+      - "Howard Barnum"
+    id: "https://doi.org/10.1103/PhysRevA.66.062311"
+    type: "paper"
+    location: "Physical Review A 66, 062311 (2002)"
+    relationship: "background"
+
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of the two-qutrit Hildebrand APPT spectral cone: sharp purity bound <= 17/121 with unique peak (3/11, 1/11, ..., 1/11), singular boundary collapse lambda_9 = 0 => flat8 => Absolutely Separable, exact interior annulus reduction for OQP 15, all 8 projector families, continuous non-projector extreme rays, CCNR <= 9/11, witness purity > 17/32, and 4-phase rank-1 product identities.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof synthesis, automated rational/exact
+        counterexample falsification suite, quantifier court auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
+        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Linux 12-thread verification node + local Windows workstation"
+      prompting_notes: >-
+        Independent cross-architecture rounds audited candidate theorems against exact
+        counterexamples before pinning statement quantifiers and synthesizing complete
+        sorry-free Lean 4 proofs.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    none
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed prior to submission under the author's direction: audited every
+    definition and theorem signature in Challenge.lean for non-vacuity and exact
+    quantifier alignment against the cited mathematical sources, verified absence of
+    sorry, native_decide, or custom axioms across all proof modules, and checked
+    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+
+alignment:
+  namespace: "Oqp15TwoQutritAppt"
+  statements:
+    - source: "Sharp two-qutrit APPT purity bound 17/121 and unique peak"
+      lean: "Oqp15TwoQutritAppt.appt_sharp_purity_bound_and_unique_peak"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via explicit nonnegative Weyl-gap SOS certificate"
+    - source: "Singular boundary resolution of OQP 15 on two qutrits (lambda_9 = 0 => AS)"
+      lean: "Oqp15TwoQutritAppt.singular_boundary_forced_flat8_and_separable"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+    - source: "Exact interior annulus reduction of two-qutrit OQP 15"
+      lean: "Oqp15TwoQutritAppt.oqp15_two_qutrit_interior_reduction"
+      module: "Solution"
+      status: "proved"
+      note: "Reduces two-qutrit APPT => AS to 0 < lambda_9 and 1/8 < purity < 17/121"
+    - source: "Continuous family of non-projector extreme rays of the two-qutrit APPT cone"
+      lean: "Oqp15TwoQutritAppt.nonprojector_contact_extreme_rays"
+      module: "Solution"
+      status: "proved"
+      note: "Proved for all 0 < v and v <= u <= 2v"
+    - source: "CCNR 9/11 realignment ceiling and >17/32 entanglement witness purity filter"
+      lean: "Oqp15TwoQutritAppt.ccnr_and_entanglement_witness_purity_filter"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
