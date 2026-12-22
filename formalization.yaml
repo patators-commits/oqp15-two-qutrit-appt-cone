@@ -16,6 +16,18 @@ classification:
   msc2020: ['81P40', '15A42', '52A20']
 
 sources:
+  - title: "Sharp Purity Ceiling, Extreme Rays, and Singular Boundary Resolution for Open Quantum Problem 15 on Two Qutrits"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "other"
+    location: "Original formal mathematical results on Hildebrand's two-qutrit APPT spectral cone and OQP 15"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Establishes the sharp 17/121 purity upper bound and unique extremal peak (3/11, 1/11, ..., 1/11)
+      on Hildebrand's two-qutrit APPT spectral cone, proves that every singular two-qutrit APPT
+      state collapses to (1/8, ..., 1/8, 0) and is therefore Absolutely Separable, constructs a
+      continuous family of non-projector extreme rays, and derives CCNR 9/11 and witness >17/32 bounds.
   - title: "Positive partial transpose from spectra"
     authors:
       - "Roland Hildebrand"
@@ -23,11 +35,6 @@ sources:
     type: "paper"
     location: "Physical Review A 76, 052325 (2007), Section IV (3x3 APPT cone)"
     relationship: "extends"
-    note: >-
-      Establishes the sharp 17/121 purity upper bound and unique extremal peak (3/11, 1/11, ..., 1/11)
-      on Hildebrand's two-qutrit APPT spectral cone, proves that every singular two-qutrit APPT
-      state collapses to (1/8, ..., 1/8, 0) and is therefore Absolutely Separable, constructs a
-      continuous family of non-projector extreme rays, and derives CCNR 9/11 and witness >17/32 bounds.
   - title: "Open Quantum Problem 15: Separability from spectrum"
     authors:
       - "Ole Krueger"
