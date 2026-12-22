@@ -4,7 +4,32 @@ version: "v0.4"
 project:
   name: "oqp15-two-qutrit-appt-cone"
   description: >-
-    Machine-checked Lean 4 resolution of the singular boundary of Open Quantum Problem 15 for two qutrits (C^3 x C^3), sharp 17/121 purity ceiling with unique peak on Hildebrand's APPT spectral cone, continuous non-projector extreme rays, and CCNR/witness purity bounds.
+    Machine-checked Lean 4.37.1 + Mathlib v4.37.1 formalization of algebraic and spectral bounds
+    on Roland Hildebrand's two-qutrit (3x3) Absolutely Positive Partial Transpose (APPT) spectral
+    cone, motivated by Open Quantum Problem 15 (whether APPT implies absolute separability). This
+    formalization is the first presentation of its main quantitative cone bounds and proves five
+    selected theorems: (1) a sharp purity ceiling sum_k v_k^2 <= 17/121 over all unit-trace vectors
+    v in InHildebrandCone, with unique equality at peakSpectrum = (3/11, 1/11, ..., 1/11); (2) an
+    unconditional cone-level singular-boundary collapse proving that every unit-trace vector v in
+    InHildebrandCone with v_8 = 0 equals flat8Spectrum = (1/8, ..., 1/8, 0) of purity 1/8, paired
+    with a conditional deduction of IsAS rho for arbitrary state predicates (IsDensity, IsAPPT, IsAS)
+    and a spectrum map sp under explicit hypotheses linking them to unit trace, Hildebrand's cone
+    characterization, and the Gurvits-Barnum 1/8 purity ball; (3) an equivalence reducing
+    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) to absolute separability on the strict
+    full-rank purity annulus 0 < sp rho 8 and 1/8 < spectrumPurity (sp rho) < 17/121 under those
+    same three bridge hypotheses together with the explicit premise hpeak that every density matrix
+    with spectrum peakSpectrum is IsAS (which excludes the upper purity endpoint 17/121); (4) cone
+    extremality IsExtremeRay (contactSpectrum u v) for all 0 < v and v <= u <= 2v, yielding strictly
+    non-projector three-level spectra (excluding affine functions alpha I + beta P of orthogonal
+    projectors) for v < u <= 2v and retaining u = v as the two-level affine-projector extreme-ray
+    endpoint proportional to v^2 I + 2 v^2 P for a rank-6 orthogonal projector P; and (5) two vector
+    inequalities over unit-trace v in InHildebrandCone: sum_k r_k <= 9/11 for any vector r satisfying
+    spectrumPurity r = spectrumPurity v and 1/3 <= r_0 (providing a quantitative two-qutrit ceiling
+    of 9/11 < 1 at the vector level relative to the qualitative non-detection result of Arunachalam,
+    Johnston, and Russo that the realignment criterion cannot detect entanglement in APPT states),
+    and 17/32 < spectrumPurity w for any unit-trace vector w with spectrumPairing v w < 0, where the
+    matrix-level links from realignment singular values and Hermitian witness expectations to these
+    vector hypotheses lie outside the Lean declaration.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,33 +41,60 @@ classification:
   msc2020: ['81P40', '15A42', '52A20']
 
 sources:
-  - title: "Sharp Purity Ceiling, Extreme Rays, and Singular Boundary Resolution for Open Quantum Problem 15 on Two Qutrits"
+  - title: "Sharp Purity Ceiling, Contact Extreme Rays, and Singular-Cone Collapse on Hildebrand's Two-Qutrit APPT Cone"
     authors:
       - "Aleksei Voskresenskii"
-    type: "other"
-    location: "Original formal mathematical results on Hildebrand's two-qutrit APPT spectral cone and OQP 15"
-    relationship: "formalizes"
+    type: "original-proof"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Establishes the sharp 17/121 purity upper bound and unique extremal peak (3/11, 1/11, ..., 1/11)
-      on Hildebrand's two-qutrit APPT spectral cone, proves that every singular two-qutrit APPT
-      state collapses to (1/8, ..., 1/8, 0) and is therefore Absolutely Separable, constructs a
-      continuous family of non-projector extreme rays, and derives CCNR 9/11 and witness >17/32 bounds.
+      First presentation of the main results in this Lean 4 formalization (no separate external
+      manuscript exists). Newly presented results proved here are: (i) the sharp purity upper bound
+      17/121 and unique maximizer (3/11, 1/11, ..., 1/11) on unit-trace vectors in Hildebrand's
+      two-qutrit LMI cone via an explicit Weyl-gap SOS identity; (ii) unconditional algebraic
+      collapse of any singular (v_8 = 0) unit-trace vector in Hildebrand's cone to (1/8, ..., 1/8, 0),
+      together with its conditional lifting to abstract state predicates under explicit bridge
+      hypotheses; (iii) the conditional equivalence reducing two-qutrit APPT => AS to the open
+      full-rank annulus 0 < lambda_9 and 1/8 < purity < 17/121 under explicit unit-trace,
+      Hildebrand, Gurvits-Barnum, and peak-spectrum separability premises; (iv) cone extremality of
+      contactSpectrum u v for 0 < v and v <= u <= 2v (strictly three-level non-projector spectra for
+      v < u <= 2v, with two-level affine-projector endpoint at u = v); and (v) the vector inequalities
+      sum_k r_k <= 9/11 (under sum r_k^2 = sum v_k^2 and r_0 >= 1/3) and sum_k w_k^2 > 17/32 (under
+      sum w_k = 1 and sum v_k w_k < 0). These build on earlier results cited below: Hildebrand's
+      2007 LMI characterization of the 3x3 APPT cone (formalized as the definition InHildebrandCone
+      and assumed via hhild at the matrix level), the Gurvits-Barnum 2002 separable purity ball
+      <= 1/8 (assumed via hball at the matrix level), and Arunachalam, Johnston, and Russo's 2015
+      proof that the realignment criterion never detects entanglement in APPT states (for which the
+      vector bound <= 9/11 here supplies a quantitative two-qutrit ceiling once the matrix-to-vector
+      realignment properties are supplied externally). Broader literature novelty beyond the cited
+      references has not been established by an exhaustive independent literature survey.
   - title: "Positive partial transpose from spectra"
     authors:
       - "Roland Hildebrand"
     id: "https://doi.org/10.1103/PhysRevA.76.052325"
     type: "paper"
     location: "Physical Review A 76, 052325 (2007), Section IV (3x3 APPT cone)"
-    relationship: "extends"
-  - title: "Open Quantum Problem 15: Separability from spectrum"
+    relationship: "background"
+    note: >-
+      Establishes the exact positive-semidefiniteness characterization of the two-qutrit (3x3) APPT
+      spectral cone via two 3x3 quadratic forms, encoded directly here as InHildebrandCone.
+    author_endorsement: "not-contacted"
+  - title: "Is absolute separability determined by the partial transpose?"
     authors:
-      - "Ole Krueger"
-      - "Reinhard F. Werner"
-    id: "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum"
-    type: "other"
-    location: "IQOQI Vienna Open Quantum Problems List, Problem 15"
-    relationship: "extends"
+      - "Srinivasan Arunachalam"
+      - "Nathaniel Johnston"
+      - "Vincent Russo"
+    id: "https://arxiv.org/abs/1405.5853"
+    type: "paper"
+    location: "Quantum Information & Computation, 15(7-8):694-720, 2015 (arXiv:1405.5853 [quant-ph])"
+    relationship: "background"
+    note: >-
+      Analyzes extreme rays and linear witnesses for the 3x3 APPT cone and proves that the
+      realignment (CCNR) criterion cannot detect entanglement in any APPT state (||R(rho)||_1 <= 1
+      in all dimensions). Relative to that qualitative non-detection theorem, our vector inequality
+      sum_k r_k <= 9/11 gives a quantitative ceiling of 9/11 < 1 in the two-qutrit case for vectors
+      r satisfying sum r_k^2 = sum v_k^2 and r_0 >= 1/3.
+    author_endorsement: "not-contacted"
   - title: "Largest separable balls around the maximally mixed bipartite quantum state"
     authors:
       - "Leonid Gurvits"
@@ -51,13 +103,61 @@ sources:
     type: "paper"
     location: "Physical Review A 66, 062311 (2002)"
     relationship: "background"
-
+    note: >-
+      Proves that every bipartite quantum state on C^N x C^M with purity Tr(rho^2) <= 1/(NM - 1)
+      (1/8 for two qutrits) is separable (and hence absolutely separable); represented as the
+      explicit hypothesis hball in the predicate-level clauses of Challenge.lean.
+    author_endorsement: "not-contacted"
+  - title: "Open Quantum Problem 15: Separability from spectrum"
+    authors:
+      - "Ole Krueger"
+      - "Reinhard F. Werner"
+    id: "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum"
+    type: "other"
+    location: "IQOQI Vienna Open Quantum Problems List, Problem 15"
+    relationship: "background"
+    note: >-
+      Poses Open Quantum Problem 15 asking whether every Absolutely PPT bipartite quantum state is
+      Absolutely Separable.
+    author_endorsement: "not-contacted"
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete sorry-free formalization of the two-qutrit Hildebrand APPT spectral cone: sharp purity bound <= 17/121 with unique peak (3/11, 1/11, ..., 1/11), singular boundary collapse lambda_9 = 0 => flat8 => Absolutely Separable, exact interior annulus reduction for OQP 15, all 8 projector families, continuous non-projector extreme rays, CCNR <= 9/11, witness purity > 17/32, and 4-phase rank-1 product identities.
+    Complete sorry-free formalization of all five advertised theorems in Challenge.lean on
+    Hildebrand's two-qutrit spectral cone InHildebrandCone:
+    (1) appt_sharp_purity_bound_and_unique_peak proves unconditionally on InHildebrandCone that
+    peakSpectrum = (3/11, 1/11, ..., 1/11) lies in InHildebrandCone with trace 1 and purity 17/121,
+    and every unit-trace v in InHildebrandCone satisfies spectrumPurity v <= 17/121 with equality
+    iff v = peakSpectrum;
+    (2) singular_boundary_forced_flat8_and_separable proves unconditionally on InHildebrandCone
+    that every unit-trace v with v 8 = 0 collapses to flat8Spectrum = (1/8, ..., 1/8, 0) of purity
+    1/8, and proves a conditional lifting for arbitrary predicates (IsDensity, IsAPPT, IsAS) on
+    QutritMatrix and any spectrum map sp under three explicit hypotheses linking IsDensity to unit
+    trace, IsAPPT to InHildebrandCone, and purity <= 1/8 to IsAS (matrix-level proofs of
+    Hildebrand's theorem and the Gurvits-Barnum ball themselves are outside this package);
+    (3) oqp15_two_qutrit_interior_reduction proves an exact equivalence between
+    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) and absolute separability on the strict
+    full-rank purity annulus (0 < sp rho 8 and 1/8 < spectrumPurity (sp rho) < 17/121) under four
+    explicit premises: unit-trace normalization (htrace), Hildebrand's characterization (hhild),
+    the Gurvits-Barnum 1/8 purity ball (hball), and the peak-separability premise
+    (hpeak : forall rho, IsDensity rho -> sp rho = peakSpectrum -> IsAS rho), where hpeak is the
+    explicit premise allowing the reduction to exclude the upper purity endpoint 17/121;
+    (4) nonprojector_contact_extreme_rays proves IsExtremeRay (contactSpectrum u v) for all 0 < v
+    and v <= u <= 2v; adopting the convention that "strictly non-projector" excludes affine
+    functions alpha I + beta P of orthogonal projectors (which have at most two distinct
+    eigenvalues), contactSpectrum u v yields strictly non-projector three-level extreme rays for
+    v < u <= 2v, while retaining u = v as the two-level extreme-ray endpoint v^2 (3,...,3,1,1,1)
+    corresponding to v^2 I + 2 v^2 P for a rank-6 orthogonal projector P;
+    (5) ccnr_and_entanglement_witness_purity_filter proves two vector inequalities for every
+    unit-trace v in InHildebrandCone: (a) spectrumTrace r <= 9/11 under the explicit assumptions
+    spectrumPurity r = spectrumPurity v and 1/3 <= r 0 (giving a quantitative 9/11 < 1 two-qutrit
+    ceiling relative to Arunachalam-Johnston-Russo's qualitative CCNR non-detection theorem), and
+    (b) 17/32 < spectrumPurity w under the explicit assumptions spectrumTrace w = 1 and
+    spectrumPairing v w < 0; connecting matrix realignment singular values and Hermitian witness
+    expectations to these vector hypotheses are steps outside this declaration. Core.lean also
+    contains auxiliary projector-threshold and phase-product lemmas used internally.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -75,7 +175,7 @@ automation:
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
         Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
+        counterexample falsification suite, quantifier auditing, and complete
         Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
         (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
       cost:
@@ -93,46 +193,58 @@ automation:
 
 fidelity:
   divergences: >-
-    none
+    Hildebrand's 3x3 APPT spectral cone (Phys. Rev. A 76, 052325, Section IV) is formalized
+    directly on ordered real 9-tuples via the two 3x3 quadratic forms in InHildebrandCone. In
+    singular_boundary_forced_flat8_and_separable and oqp15_two_qutrit_interior_reduction,
+    density-matrix predicates (IsDensity, IsAPPT, IsAS) on QutritMatrix and the spectrum map sp
+    are universally quantified abstract predicates connected to InHildebrandCone via explicit
+    hypotheses (htrace, hhild, hball, and additionally hpeak in the annulus reduction) rather than
+    concrete partial-transpose and convex-hull definitions on matrices. Similarly,
+    ccnr_and_entanglement_witness_purity_filter is formulated at the spectral/singular-value vector
+    level under explicit purity, leading-coordinate (1/3 <= r 0), and negative-pairing
+    (spectrumPairing v w < 0) assumptions. In nonprojector_contact_extreme_rays, the parameter
+    range v <= u <= 2v produces three-level strictly non-projector extreme rays for v < u <= 2v
+    and includes at u = v the two-level affine-projector endpoint v^2 I + 2 v^2 P (rank P = 6).
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii (no external human peer review prior to
+    submission): audited every definition, hypothesis, and theorem signature in Challenge.lean for
+    non-vacuity, honest scope alignment, and fidelity to Hildebrand (2007), Gurvits-Barnum (2002),
+    and Arunachalam-Johnston-Russo (2015), verified absence of sorry, native_decide, or custom
+    axioms across all proof modules, and checked definitional compatibility of Challenge.lean and
+    Solution.lean via lake comparator.
 
 alignment:
   namespace: "Oqp15TwoQutritAppt"
   statements:
-    - source: "Sharp two-qutrit APPT purity bound 17/121 and unique peak"
+    - source: "Original proof: Sharp two-qutrit APPT purity ceiling 17/121 and unique peak"
       lean: "Oqp15TwoQutritAppt.appt_sharp_purity_bound_and_unique_peak"
       module: "Solution"
       status: "proved"
-      note: "Proved via explicit nonnegative Weyl-gap SOS certificate"
-    - source: "Singular boundary resolution of OQP 15 on two qutrits (lambda_9 = 0 => AS)"
+      note: "Proves unconditionally on InHildebrandCone via an explicit nonnegative Weyl-gap SOS identity that every unit-trace v satisfies spectrumPurity v <= 17/121 with equality iff v = peakSpectrum."
+    - source: "Original proof & Gurvits-Barnum (2002) / Hildebrand (2007) bridge: Singular cone collapse and conditional separability deduction"
       lean: "Oqp15TwoQutritAppt.singular_boundary_forced_flat8_and_separable"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
-    - source: "Exact interior annulus reduction of two-qutrit OQP 15"
+      note: "Proves unconditionally that v 8 = 0 forces v = flat8Spectrum of purity 1/8 on unit-trace InHildebrandCone vectors, and derives IsAS rho for abstract predicates under explicit unit-trace, Hildebrand-cone, and 1/8-purity-ball hypotheses."
+    - source: "Original proof: Conditional full-rank purity-annulus reduction for two-qutrit OQP 15"
       lean: "Oqp15TwoQutritAppt.oqp15_two_qutrit_interior_reduction"
       module: "Solution"
       status: "proved"
-      note: "Reduces two-qutrit APPT => AS to 0 < lambda_9 and 1/8 < purity < 17/121"
-    - source: "Continuous family of non-projector extreme rays of the two-qutrit APPT cone"
+      note: "Proves equivalence of IsAPPT => IsAS with separability on 0 < sp rho 8 and 1/8 < purity < 17/121 under explicit hypotheses htrace, hhild, hball, and the peak-separability premise hpeak."
+    - source: "Original proof & Hildebrand (2007) / AJR (2015) cone geometry: Contact extreme-ray family (strictly non-projector for v < u <= 2v, two-level endpoint at u = v)"
       lean: "Oqp15TwoQutritAppt.nonprojector_contact_extreme_rays"
       module: "Solution"
       status: "proved"
-      note: "Proved for all 0 < v and v <= u <= 2v"
-    - source: "CCNR 9/11 realignment ceiling and >17/32 entanglement witness purity filter"
+      note: "Proves IsExtremeRay (contactSpectrum u v) for all 0 < v and v <= u <= 2v; strictly non-projector (three levels) for v < u <= 2v, two-level affine-projector endpoint at u = v."
+    - source: "Original proof & Arunachalam-Johnston-Russo (2015) quantitative refinement: Vector-level 9/11 realignment ceiling and >17/32 witness purity bound"
       lean: "Oqp15TwoQutritAppt.ccnr_and_entanglement_witness_purity_filter"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
+      note: "Proves vector inequalities spectrumTrace r <= 9/11 (assuming spectrumPurity r = spectrumPurity v and 1/3 <= r 0) and 17/32 < spectrumPurity w (assuming spectrumTrace w = 1 and spectrumPairing v w < 0)."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

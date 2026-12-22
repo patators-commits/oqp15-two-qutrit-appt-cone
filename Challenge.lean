@@ -11,13 +11,23 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Sharp Purity Ceiling, Extreme Rays, and Singular Boundary Resolution for Open Quantum Problem 15 on Two Qutrits
+# Sharp Purity Ceiling, Contact Extreme Rays, and Singular-Cone Collapse on Hildebrand's Two-Qutrit APPT Cone
 
-Standalone statement surface formalizing the sharp `17 / 121` purity upper bound with unique peak
-`(3/11, 1/11, ..., 1/11)` on Hildebrand's two-qutrit Absolutely Positive Partial Transpose (`APPT`)
-spectral cone, the unconditional resolution of Open Quantum Problem 15 (`APPT ⟹ AS`) across the
-entire singular boundary (`λ_9 = 0`), continuous non-projector extreme rays, and CCNR / witness
-purity filters.
+Standalone statement surface proving on Hildebrand's two-qutrit (`3 × 3`) Absolutely Positive
+Partial Transpose (`APPT`) spectral cone (`InHildebrandCone`):
+1. The sharp `17 / 121` purity upper bound with unique peak `(3/11, 1/11, ..., 1/11)`.
+2. Unconditional flat-spectrum collapse (`v 8 = 0 ⟹ v = (1/8, ..., 1/8, 0)`) on `InHildebrandCone`,
+   together with a conditional deduction of `IsAS ρ` for abstract state predicates under explicit
+   unit-trace, Hildebrand-cone, and Gurvits–Barnum `1 / 8`-purity-ball hypotheses.
+3. Conditional equivalence reducing `IsAPPT ρ ⟹ IsAS ρ` to the strict full-rank purity annulus
+   `0 < sp ρ 8` and `1 / 8 < spectrumPurity (sp ρ) < 17 / 121` under those bridge hypotheses plus
+   the explicit peak-separability premise `hpeak`.
+4. Extremality of `contactSpectrum u v` for `0 < v` and `v ≤ u ≤ 2 * v` (strictly three-level
+   non-projector extreme rays for `v < u ≤ 2 * v`, with two-level affine-projector endpoint `u = v`).
+5. Vector inequalities giving a quantitative `9 / 11` ceiling (under `spectrumPurity r =
+   spectrumPurity v` and `1 / 3 ≤ r 0`, refining Arunachalam–Johnston–Russo's qualitative
+   realignment non-detection bound at the vector level) and a `> 17 / 32` witness-vector purity
+   bound (under `spectrumTrace w = 1` and `spectrumPairing v w < 0`).
 -/
 
 namespace Oqp15TwoQutritAppt
@@ -81,10 +91,11 @@ theorem appt_sharp_purity_bound_and_unique_peak :
       (spectrumPurity v = 17 / 121 ↔ v = peakSpectrum) := by
   sorry
 
-/-- **Singular Boundary Resolution of Two-Qutrit OQP 15 (`λ_9 = 0 ⟹ flat8 ⟹ AS`)**: every
-unit-trace singular spectrum (`v 8 = 0`) in Hildebrand's two-qutrit `APPT` cone collapses to
-`flat8Spectrum = (1/8, ..., 1/8, 0)` of purity `1 / 8`, and consequently every singular two-qutrit
-`APPT` density matrix is Absolutely Separable (`IsAS ρ`) via the Gurvits–Barnum separable ball. -/
+/-- **Singular-Cone Flat Collapse (`v 8 = 0 ⟹ flat8`) and Conditional Separability Deduction**:
+every unit-trace singular vector (`v 8 = 0`) in `InHildebrandCone` collapses unconditionally to
+`flat8Spectrum = (1/8, ..., 1/8, 0)` of purity `1 / 8`, and for any state predicates
+`(IsDensity, IsAPPT, IsAS)` and spectrum map `sp` satisfying explicit unit-trace, Hildebrand-cone,
+and `1 / 8`-purity-ball bridge hypotheses, every singular `IsAPPT` state satisfies `IsAS ρ`. -/
 theorem singular_boundary_forced_flat8_and_separable :
     (∀ v : Fin 9 → ℝ, InHildebrandCone v → spectrumTrace v = 1 → v 8 = 0 →
       v = flat8Spectrum ∧ spectrumPurity v = 1 / 8) ∧
@@ -96,10 +107,11 @@ theorem singular_boundary_forced_flat8_and_separable :
         sp ρ = flat8Spectrum ∧ IsAS ρ) := by
   sorry
 
-/-- **Exact Interior Annulus Reduction of Two-Qutrit OQP 15**: given Hildebrand's `APPT` spectral
-characterization, the Gurvits–Barnum `1 / 8` purity ball, and absolute separability at `peakSpectrum`,
-full two-qutrit `APPT ⟹ AS` is equivalent to absolute separability on the strict full-rank purity
-annulus `0 < λ_9` and `1 / 8 < Tr(ρ^2) < 17 / 121`. -/
+/-- **Conditional Full-Rank Purity-Annulus Reduction**: under explicit hypotheses linking abstract
+predicates `(IsDensity, IsAPPT, IsAS)` and `sp` to unit trace (`htrace`), Hildebrand's cone
+(`hhild`), the Gurvits–Barnum `1 / 8` purity ball (`hball`), and absolute separability at
+`peakSpectrum` (`hpeak`, which excludes the upper purity endpoint `17 / 121`), `IsAPPT ⟹ IsAS` is
+equivalent to `IsAS` on the strict full-rank annulus `0 < sp ρ 8` and `1 / 8 < purity < 17 / 121`. -/
 theorem oqp15_two_qutrit_interior_reduction
     (IsDensity IsAPPT IsAS : QutritMatrix → Prop) (sp : QutritMatrix → Fin 9 → ℝ)
     (htrace : ∀ ρ, IsDensity ρ → spectrumTrace (sp ρ) = 1)
@@ -112,17 +124,20 @@ theorem oqp15_two_qutrit_interior_reduction
         IsAS ρ) := by
   sorry
 
-/-- **Continuous Family of Non-Projector Contact Extreme Rays**: for all `0 < v` and `v ≤ u ≤ 2 * v`,
-`contactSpectrum u v` generates an extreme ray of Hildebrand's two-qutrit `APPT` cone. -/
+/-- **Contact Extreme-Ray Family (`v < u ≤ 2v` Strictly Non-Projector, `u = v` Two-Level Endpoint)**:
+for all `0 < v` and `v ≤ u ≤ 2 * v`, `contactSpectrum u v` generates an extreme ray of
+`InHildebrandCone` (with three distinct positive levels for `v < u ≤ 2 * v`, excluding affine
+functions of orthogonal projectors, and degenerating at `u = v` to a two-level endpoint). -/
 theorem nonprojector_contact_extreme_rays (u v : ℝ)
     (hv : 0 < v) (hlo : v ≤ u) (hhi : u ≤ 2 * v) :
     IsExtremeRay (contactSpectrum u v) := by
   sorry
 
-/-- **CCNR Realignment Ceiling (`9 / 11`) and Entanglement Witness Purity Filter (`> 17 / 32`)**:
-every unit-trace `APPT` spectrum forces `∑ k, r k ≤ 9 / 11` for any realignment singular-value
-vector `r` with `∑ k, (r k)^2 = ∑ k, (v k)^2` and `1 / 3 ≤ r 0`, and forces `17 / 32 < ∑ k, (w k)^2`
-for every unit-trace witness spectrum `w` achieving `∑ k, v k * w k < 0`. -/
+/-- **Vector-Level `9 / 11` Realignment Ceiling and `> 17 / 32` Witness Purity Filter**: for every
+unit-trace `v` in `InHildebrandCone`, any vector `r` satisfying `spectrumPurity r = spectrumPurity v`
+and `1 / 3 ≤ r 0` satisfies `∑ k, r k ≤ 9 / 11` (a quantitative two-qutrit vector ceiling relative
+to Arunachalam–Johnston–Russo's realignment non-detection result), and any unit-trace vector `w`
+satisfying `spectrumPairing v w < 0` satisfies `17 / 32 < spectrumPurity w`. -/
 theorem ccnr_and_entanglement_witness_purity_filter
     (v : Fin 9 → ℝ) (hv : InHildebrandCone v) (ht : spectrumTrace v = 1) :
     (∀ r : Fin 9 → ℝ, spectrumPurity r = spectrumPurity v → 1 / 3 ≤ r 0 →
