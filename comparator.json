@@ -8,19 +8,7 @@
     "Oqp15TwoQutritAppt.nonprojector_contact_extreme_rays",
     "Oqp15TwoQutritAppt.ccnr_and_entanglement_witness_purity_filter"
   ],
-  "definition_names": [
-    "Oqp15TwoQutritAppt.SortedSpectrum",
-    "Oqp15TwoQutritAppt.spectrumTrace",
-    "Oqp15TwoQutritAppt.spectrumPurity",
-    "Oqp15TwoQutritAppt.spectrumPairing",
-    "Oqp15TwoQutritAppt.hildebrandForm",
-    "Oqp15TwoQutritAppt.InHildebrandCone",
-    "Oqp15TwoQutritAppt.peakSpectrum",
-    "Oqp15TwoQutritAppt.flat8Spectrum",
-    "Oqp15TwoQutritAppt.contactSpectrum",
-    "Oqp15TwoQutritAppt.IsExtremeRay",
-    "Oqp15TwoQutritAppt.QutritMatrix"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
