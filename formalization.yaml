@@ -15,8 +15,9 @@ project:
     with a conditional deduction of IsAS rho for arbitrary state predicates (IsDensity, IsAPPT, IsAS)
     and a spectrum map sp under explicit hypotheses linking them to unit trace, Hildebrand's cone
     characterization, and the Gurvits-Barnum 1/8 purity ball; (3) an equivalence reducing
-    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) to absolute separability on the strict
-    full-rank purity annulus 0 < sp rho 8 and 1/8 < spectrumPurity (sp rho) < 17/121 under those
+    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) to absolute separability of full-rank
+    APPT density matrices (InHildebrandCone (sp rho) with 0 < sp rho 8) whose purity lies strictly
+    between 1/8 and 17/121 under those
     same three bridge hypotheses together with the explicit premise hpeak that every density matrix
     with spectrum peakSpectrum is IsAS (which excludes the upper purity endpoint 17/121); (4) cone
     extremality IsExtremeRay (contactSpectrum u v) for all 0 < v and v <= u <= 2v, yielding strictly
@@ -54,8 +55,9 @@ sources:
       two-qutrit LMI cone via an explicit Weyl-gap SOS identity; (ii) unconditional algebraic
       collapse of any singular (v_8 = 0) unit-trace vector in Hildebrand's cone to (1/8, ..., 1/8, 0),
       together with its conditional lifting to abstract state predicates under explicit bridge
-      hypotheses; (iii) the conditional equivalence reducing two-qutrit APPT => AS to the open
-      full-rank annulus 0 < lambda_9 and 1/8 < purity < 17/121 under explicit unit-trace,
+      hypotheses; (iii) the conditional equivalence reducing two-qutrit APPT => AS to absolute
+      separability of full-rank APPT density matrices (InHildebrandCone (sp rho) with 0 < lambda_9)
+      whose purity lies strictly between 1/8 and 17/121 under explicit unit-trace,
       Hildebrand, Gurvits-Barnum, and peak-spectrum separability premises; (iv) cone extremality of
       contactSpectrum u v for 0 < v and v <= u <= 2v (strictly three-level non-projector spectra for
       v < u <= 2v, with two-level affine-projector endpoint at u = v); and (v) the vector inequalities
@@ -138,8 +140,9 @@ status:
     trace, IsAPPT to InHildebrandCone, and purity <= 1/8 to IsAS (matrix-level proofs of
     Hildebrand's theorem and the Gurvits-Barnum ball themselves are outside this package);
     (3) oqp15_two_qutrit_interior_reduction proves an exact equivalence between
-    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) and absolute separability on the strict
-    full-rank purity annulus (0 < sp rho 8 and 1/8 < spectrumPurity (sp rho) < 17/121) under four
+    (forall rho, IsDensity rho -> IsAPPT rho -> IsAS rho) and absolute separability of full-rank
+    APPT density matrices (InHildebrandCone (sp rho) with 0 < sp rho 8) whose purity lies strictly
+    between 1/8 and 17/121 (1/8 < spectrumPurity (sp rho) < 17/121) under four
     explicit premises: unit-trace normalization (htrace), Hildebrand's characterization (hhild),
     the Gurvits-Barnum 1/8 purity ball (hball), and the peak-separability premise
     (hpeak : forall rho, IsDensity rho -> sp rho = peakSpectrum -> IsAS rho), where hpeak is the
@@ -234,7 +237,7 @@ alignment:
       lean: "Oqp15TwoQutritAppt.oqp15_two_qutrit_interior_reduction"
       module: "Solution"
       status: "proved"
-      note: "Proves equivalence of IsAPPT => IsAS with separability on 0 < sp rho 8 and 1/8 < purity < 17/121 under explicit hypotheses htrace, hhild, hball, and the peak-separability premise hpeak."
+      note: "Proves equivalence of IsAPPT => IsAS with IsAS for full-rank APPT density matrices (InHildebrandCone (sp rho) and 0 < sp rho 8) having 1/8 < purity < 17/121, under explicit hypotheses htrace, hhild, hball, and the peak-separability premise hpeak."
     - source: "Original proof & Hildebrand (2007) / AJR (2015) cone geometry: Contact extreme-ray family (strictly non-projector for v < u <= 2v, two-level endpoint at u = v)"
       lean: "Oqp15TwoQutritAppt.nonprojector_contact_extreme_rays"
       module: "Solution"

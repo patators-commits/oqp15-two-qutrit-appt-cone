@@ -19,9 +19,10 @@ Partial Transpose (`APPT`) spectral cone (`InHildebrandCone`):
 2. Unconditional flat-spectrum collapse (`v 8 = 0 ⟹ v = (1/8, ..., 1/8, 0)`) on `InHildebrandCone`,
    together with a conditional deduction of `IsAS ρ` for abstract state predicates under explicit
    unit-trace, Hildebrand-cone, and Gurvits–Barnum `1 / 8`-purity-ball hypotheses.
-3. Conditional equivalence reducing `IsAPPT ρ ⟹ IsAS ρ` to the strict full-rank purity annulus
-   `0 < sp ρ 8` and `1 / 8 < spectrumPurity (sp ρ) < 17 / 121` under those bridge hypotheses plus
-   the explicit peak-separability premise `hpeak`.
+3. Conditional equivalence reducing `IsAPPT ρ ⟹ IsAS ρ` to absolute separability of full-rank
+   `APPT` density matrices (`InHildebrandCone (sp ρ)` with `0 < sp ρ 8`) whose purity lies strictly
+   between `1 / 8` and `17 / 121`, under those bridge hypotheses plus the explicit
+   peak-separability premise `hpeak`.
 4. Extremality of `contactSpectrum u v` for `0 < v` and `v ≤ u ≤ 2 * v` (strictly three-level
    non-projector extreme rays for `v < u ≤ 2 * v`, with two-level affine-projector endpoint `u = v`).
 5. Vector inequalities giving a quantitative `9 / 11` ceiling (under `spectrumPurity r =
@@ -107,11 +108,12 @@ theorem singular_boundary_forced_flat8_and_separable :
         sp ρ = flat8Spectrum ∧ IsAS ρ) := by
   sorry
 
-/-- **Conditional Full-Rank Purity-Annulus Reduction**: under explicit hypotheses linking abstract
-predicates `(IsDensity, IsAPPT, IsAS)` and `sp` to unit trace (`htrace`), Hildebrand's cone
+/-- **Conditional Full-Rank APPT Purity-Annulus Reduction**: under explicit hypotheses linking
+abstract predicates `(IsDensity, IsAPPT, IsAS)` and `sp` to unit trace (`htrace`), Hildebrand's cone
 (`hhild`), the Gurvits–Barnum `1 / 8` purity ball (`hball`), and absolute separability at
 `peakSpectrum` (`hpeak`, which excludes the upper purity endpoint `17 / 121`), `IsAPPT ⟹ IsAS` is
-equivalent to `IsAS` on the strict full-rank annulus `0 < sp ρ 8` and `1 / 8 < purity < 17 / 121`. -/
+equivalent to `IsAS` for all full-rank `APPT` density matrices (`InHildebrandCone (sp ρ)` with
+`0 < sp ρ 8`) whose purity lies strictly between `1 / 8` and `17 / 121`. -/
 theorem oqp15_two_qutrit_interior_reduction
     (IsDensity IsAPPT IsAS : QutritMatrix → Prop) (sp : QutritMatrix → Fin 9 → ℝ)
     (htrace : ∀ ρ, IsDensity ρ → spectrumTrace (sp ρ) = 1)
