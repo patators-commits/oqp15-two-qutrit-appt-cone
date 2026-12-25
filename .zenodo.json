@@ -1,0 +1,37 @@
+{
+  "title": "oqp15-two-qutrit-appt-cone",
+  "upload_type": "software",
+  "description": "<p>Machine-checked Lean 4.37.1 + Mathlib v4.37.1 formalization of algebraic and spectral bounds on Roland Hildebrand&#x27;s two-qutrit (3x3) Absolutely Positive Partial Transpose (APPT) spectral cone, motivated by Open Quantum Problem 15 (whether APPT implies absolute separability). This formalization is the first presentation of its main quantitative cone bounds and proves five selected theorems: (1) a sharp purity ceiling sum_k v_k^2 &lt;= 17/121 over all unit-trace vectors v in InHildebrandCone, with unique equality at peakSpectrum = (3/11, 1/11, ..., 1/11); (2) an unconditional cone-level singular-boundary collapse proving that every unit-trace vector v in InHildebrandCone with v_8 = 0 equals flat8Spectrum = (1/8, ..., 1/8, 0) of purity 1/8, paired with a conditional deduction of IsAS rho for arbitrary state predicates (IsDensity, IsAPPT, IsAS) and a spectrum map sp under explicit hypotheses linking them to unit trace, Hildebrand&#x27;s cone characterization, and the Gurvits-Barnum 1/8 purity ball; (3) an equivalence reducing (forall rho, IsDensity rho -&gt; IsAPPT rho -&gt; IsAS rho) to absolute separability of full-rank APPT density matrices (InHildebrandCone (sp rho) with 0 &lt; sp rho 8) whose purity lies strictly between 1/8 and 17/121 under those same three bridge hypotheses together with the explicit premise hpeak that every density matrix with spectrum peakSpectrum is IsAS (which excludes the upper purity endpoint 17/121); (4) cone extremality IsExtremeRay (contactSpectrum u v) for all 0 &lt; v and v &lt;= u &lt;= 2v, yielding strictly non-projector three-level spectra (excluding affine functions alpha I + beta P of orthogonal projectors) for v &lt; u &lt;= 2v and retaining u = v as the two-level affine-projector extreme-ray endpoint proportional to v^2 I + 2 v^2 P for a rank-6 orthogonal projector P; and (5) two vector inequalities over unit-trace v in InHildebrandCone: sum_k r_k &lt;= 9/11 for any vector r satisfying spectrumPurity r = spectrumPurity v and 1/3 &lt;= r_0 (providing a quantitative two-qutrit ceiling of 9/11 &lt; 1 at the vector level relative to the qualitative non-detection result of Arunachalam, Johnston, and Russo that the realignment criterion cannot detect entanglement in APPT states), and 17/32 &lt; spectrumPurity w for any unit-trace vector w with spectrumPairing v w &lt; 0, where the matrix-level links from realignment singular values and Hermitian witness expectations to these vector hypotheses lie outside the Lean declaration.</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "quant-ph",
+    "math.OC",
+    "math.FA",
+    "MSC 81P40",
+    "MSC 15A42",
+    "MSC 52A20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/oqp15-two-qutrit-appt-cone",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
